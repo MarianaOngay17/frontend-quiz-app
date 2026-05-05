@@ -5,44 +5,160 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
   <title>Frontend Mentor | Frontend quiz app</title>
 </head>
 <body>
 
-  <!-- Quiz menu start -->
+  <div class="bg-image"></div>
+  <div class="quiz">
 
-  Welcome to the Frontend Quiz!
-  Pick a subject to get started.
+    <div class="quiz__header">
 
-  HTML
-  CSS
-  JavaScript
-  Accessibility
+      <!--QUESTIONS THEME-->
+      <div class="quiz__question-theme hidden--visibility">
+        <img src="" alt="Icon theme question" class="quiz__question-theme--icon">
+        <span class="quiz__question-theme--text" ></span>
+      </div>
 
-  <!-- Quiz menu end -->
+      <!--THEME LIGHT & DARK MODE-->
+      <div class="quiz__theme theme-switch-wrapper">
+        <img src="assets/images/icon-sun-dark.svg" alt="icon-sun-light" class="quiz__theme--icon-sun">
+        <label class="quiz__theme-switch" for="checkbox-theme-switch">
+          <input type="checkbox" id="checkbox-theme-switch" />
+          <div class="quiz__theme-slider round"></div>
+        </label>
+        <img src="assets/images/icon-moon-dark.svg" alt="icon-moon-light" class="quiz__theme--icon-moon">
+      </div>
+     
 
-  <!-- Quiz question start -->
+    </div> <!--.quiz__header-->
 
-  Question <!-- number --> of 10
+    <!--QUIZ MENU-->
 
-  A
-  B
-  C
-  D
+    <div class="quiz__menu ">
 
-  Submit answer
+      <div class="quiz__titles">
+        <div class="menu__title">
+          Welcome to the <br><span class="menu__title--highlight">Frontend Quiz!</span>
+        </div>
+        <div class="menu__subtitle">
+          Pick a subject to get started.
+        </div>
+      </div> <!--.quiz__header-->
 
-  <!-- Quiz question end -->
+      <div class="menu__options">
 
-  <!-- Quiz completed start -->
+        <div class="menu__option menu__option--html" id="menu-html">
+          <img src="assets/images/icon-html.svg" alt="HTML icon">
+          HTML
+        </div>
+        <div class="menu__option menu__option--css" id="menu-css">
+          <img src="assets/images/icon-css.svg" alt="CSS icon">
+          CSS
+        </div>
+        <div class="menu__option menu__option--js" id="menu-js">
+          <img src="assets/images/icon-js.svg" alt="JavaScript icon">
+          JavaScript
+        </div>
+        <div class="menu__option menu__option--access" id="menu-access">
+          <img src="assets/images/icon-accessibility.svg" alt="Accessibility icon">
+          Accessibility
+        </div>
 
-  Quiz completed
-  You scored...
+      </div> <!--.menu__options-->
+      
+    </div> <!--.quiz__menu-->
 
-  <!-- score --> out of 10
+    <!--QUIZ QUESTIONS-->
 
-  <!-- Quiz completed end -->
+    <div class="quiz__questions hidden">
+
+      <div class="questions__header">
+        <div class="questions__number">
+          Question <span id="question-number"></span> of 10
+        </div>
+        <div class="questions__title">
+          Which of these color contrast ratios defines the minimum WCAG 2.1 Level AA requirement for normal text?
+        </div>
+        <div class="questions__progress">
+          <progress id="progress-bar" class="questions__progress-bar" max="100" value=""></progress>
+        </div>
+      </div> <!--.questions__header-->
+
+      <div class="questions__options">
+
+        <div class="questions__option questions__option--A">
+          <div class="questions__icon">A</div>
+          <span id="question-A" class="questions__option-text">option A</span>
+          <img src="" id="icon-question-A" alt="" class="questions__icon-result">
+        </div>
+
+        <div class="questions__option questions__option--B">
+          <div class="questions__icon">B</div>
+          <span id="question-B" class="questions__option-text">option B</span>
+          <img src="" id="icon-question-B" alt="" class="questions__icon-result" >
+        </div>
+
+        <div class="questions__option questions__option--C">
+          <div class="questions__icon">C</div>
+          <span id="question-C" class="questions__option-text">option C</span>
+          <img src="" id="icon-question-C" alt="" class="questions__icon-result">
+        </div>
+
+        <div class="questions__option questions__option--D">
+          <div class="questions__icon">D</div>
+          <span id="question-D" class="questions__option-text">option D</span>
+          <img src="" id="icon-question-D" alt="" class="questions__icon-result">
+        </div>
+
+      </div> <!--.questions__options-->
+
+      <div class="questions__submit">
+        Submit Answer
+      </div> <!--.questions__submit-->
+
+      <div class="questions__submit-error hidden">
+          <img src="assets/images/icon-error.svg" alt="Error">
+          Please select an aswer
+      </div> <!--.questions__submit-error-->
+
+    </div> <!--.quiz__questions-->
+
+    <!--QUIZ SCORE-->
+    <div class="quiz__score hidden">
+
+      <div class="score__header">
+        Quiz completed <br><span>Your scored... </span>
+      </div> <!--.score__header-->
+
+      <div class="score__info">
+
+        <div class="quiz__question-theme ">
+          <img src="" alt="" class="quiz__question-theme--icon">
+          <span class="quiz__question-theme--text" ></span>
+        </div>
+
+        <div class="score__points">
+          <span id="quiz-total-points"></span> <br>
+          out of 10
+        </div>       
+
+      </div> <!--.score__info-->
+
+      <div class="score__button">
+          Play Again
+      </div> <!--.score__button-->
+
+    </div> <!--.quiz__score-->
+
+  </div> <!--.quiz-->
+
+  <script src="js/script.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,125 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+@use 'sass:color';
+
+.dark-mode{
+
+    background-color: v.$Blue900;
+
+    .quiz__question-theme--text{
+        color: v.$Grey50;
+    }
+
+    //BACKGROUND IMAGE
+    .bg-image{
+        background-image: url('../assets/images/pattern-background-mobile-dark.svg');
+        
+        @include m.tablet {
+            background-image: url('../assets/images/pattern-background-tablet-dark.svg');
+        }
+        @include m.desktop {
+            background-image: url('../assets/images/pattern-background-desktop-dark.svg');
+        }
+    }
+
+    //QUIZ MENU
+    .menu{
+
+        &__title{
+            color: v.$Grey50;
+        }
+
+        &__subtitle{
+            color: v.$Blue300;
+        }
+
+        &__option{
+            background-color: v.$Blue850;
+            color: v.$Grey50;
+
+            &:hover{
+                background-color: color.adjust(v.$Blue850, $lightness: 10%);
+            }
+        }
+    }
+
+    //QUIZ QUESTIONS
+    .questions{
+        &__number{
+            color: v.$Blue300;
+        }
+        
+        &__title{
+            color: v.$Grey50;
+        }
+
+        &__progress-bar{
+             //FIREFOX
+            background-color: v.$Blue850;
+
+             //CHROME/EDGE/SAFARI
+            &::-webkit-progress-bar {
+                background-color: v.$Blue850; 
+            }
+        }
+
+        &__option{
+            background-color: v.$Blue850;
+
+            &--active{
+                div{
+                    background-color: v.$Purple600;
+                    color: v.$White;
+                }
+            }
+
+            &--correct{
+                div{
+                    background-color: v.$Green500;
+                    color: v.$White;
+                }
+            }
+
+            &--incorrect{
+                div{
+                    background-color: v.$Red500;
+                    color: v.$White;
+                }
+            }
+        }
+
+        &__option-text{
+            color: v.$Grey50;
+        }
+
+        &__icon{
+            color: v.$Grey500;
+            background-color: v.$Grey50;
+        }
+
+        &__submit-error{
+            color: v.$White;
+        }
+    }
+
+    //QUIZ SCORE
+    .score{
+        &__header{
+            color: v.$Grey50;
+            span{
+                color: v.$White;
+            }
+        }
+
+        &__info{
+            background-color: v.$Blue850;
+        }
+
+        &__points{
+            color: v.$Blue300;
+            span{
+                color: v.$White;
+            }
+        }
+    }
+}

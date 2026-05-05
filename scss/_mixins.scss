@@ -1,0 +1,31 @@
+@use 'variables' as v;
+@use 'sass:color';
+
+@mixin tablet {
+    @media (min-width: v.$tablet) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: v.$desktop) {
+        @content;
+    }
+}
+
+@mixin button {
+    margin-top: 1rem;
+    padding: 1.3rem;
+    background-color: v.$Purple600;
+    border-radius: 10px;
+    color: v.$White;
+    text-align: center;
+    font-weight: v.$medium;
+    font-size: 1.2rem;
+
+    &:hover{
+        cursor: pointer;
+        background-color: color.adjust(v.$Purple100, $lightness: -15%);
+    }
+}
+
