@@ -87,14 +87,23 @@ body{
 
     &__theme-switch{
         display: inline-block;
-        height: 28px;    /* Ajustado para que se vea más estilizado */
+        height: 28px;    
         position: relative;
-        width: 48px;     /* Ajustado proporcionalmente */
+        width: 48px;     
+        
+        &:focus-visible{
+            outline: 3px solid v.$Purple600; // El color de tu tema
+        }
 
         input{
             opacity: 0;
             width: 0;
             height: 0;
+
+            &:focus-visible + .quiz__theme-slider {
+                outline: 3px solid v.$Purple600; 
+                outline-offset: 3px;
+            }
         }
     }
 
@@ -225,9 +234,11 @@ body{
             gap: 1.5rem;
         }
 
-        &:hover{
+        &:hover,
+        &:focus{
             cursor: pointer;
             background-color: v.$Blue100;
+            outline: none;
         }
 
         &--html{
@@ -309,9 +320,11 @@ body{
             flex-grow: 1;
         }
 
-        &:hover{
+        &:hover,
+        &:focus{
             cursor: pointer;
             border: 3px solid v.$Purple600;
+            outline: none;
             div{
                 background-color: v.$Purple600;
                 color: v.$White;
@@ -390,6 +403,11 @@ body{
             margin-top: 0;
             grid-column: 2/3;
         }
+
+        &:focus{
+            outline: none;
+        }
+
     }
     
     &__progress{

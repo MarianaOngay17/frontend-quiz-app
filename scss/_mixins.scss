@@ -23,9 +23,11 @@
     font-weight: v.$medium;
     font-size: 1.2rem;
 
-    &:hover{
+    &:hover,
+    &:focus{
         cursor: pointer;
         background-color: color.adjust(v.$Purple100, $lightness: -15%);
+        outline: none;
     }
 }
 

@@ -28,8 +28,9 @@
   background-color: hsl(215, 27%, 32%);
   color: hsl(220, 38%, 97%);
 }
-.dark-mode .menu__option:hover {
+.dark-mode .menu__option:hover, .dark-mode .menu__option:focus {
   background-color: hsl(215, 27%, 42%);
+  outline: none;
 }
 .dark-mode .questions__number {
   color: hsl(216, 47%, 78%);
@@ -160,14 +161,21 @@ body {
 }
 .quiz__theme-switch {
   display: inline-block;
-  height: 28px; /* Ajustado para que se vea más estilizado */
+  height: 28px;
   position: relative;
-  width: 48px; /* Ajustado proporcionalmente */
+  width: 48px;
+}
+.quiz__theme-switch:focus-visible {
+  outline: 3px solid hsl(277, 91%, 56%);
 }
 .quiz__theme-switch input {
   opacity: 0;
   width: 0;
   height: 0;
+}
+.quiz__theme-switch input:focus-visible + .quiz__theme-slider {
+  outline: 3px solid hsl(277, 91%, 56%);
+  outline-offset: 3px;
 }
 .quiz__theme-slider {
   background-color: hsl(277, 91%, 56%);
@@ -284,9 +292,10 @@ body {
     gap: 1.5rem;
   }
 }
-.menu__option:hover {
+.menu__option:hover, .menu__option:focus {
   cursor: pointer;
   background-color: hsl(220, 50%, 95%);
+  outline: none;
 }
 .menu__option--html img {
   background-color: hsl(27, 100%, 96%);
@@ -347,11 +356,12 @@ body {
 .questions__option span {
   flex-grow: 1;
 }
-.questions__option:hover {
+.questions__option:hover, .questions__option:focus {
   cursor: pointer;
   border: 3px solid hsl(277, 91%, 56%);
+  outline: none;
 }
-.questions__option:hover div {
+.questions__option:hover div, .questions__option:focus div {
   background-color: hsl(277, 91%, 56%);
   color: hsl(0, 100%, 100%);
 }
@@ -404,9 +414,10 @@ body {
   font-weight: 500;
   font-size: 1.2rem;
 }
-.questions__submit:hover {
+.questions__submit:hover, .questions__submit:focus {
   cursor: pointer;
   background-color: hsl(278, 100%, 80%);
+  outline: none;
 }
 .questions__submit--error {
   background-color: hsl(278, 100%, 80%);
@@ -430,6 +441,9 @@ body {
     margin-top: 0;
     grid-column: 2/3;
   }
+}
+.questions__submit-error:focus {
+  outline: none;
 }
 .questions__progress {
   margin-top: auto;
@@ -543,9 +557,10 @@ body {
   font-weight: 500;
   font-size: 1.2rem;
 }
-.score__button:hover {
+.score__button:hover, .score__button:focus {
   cursor: pointer;
   background-color: hsl(278, 100%, 80%);
+  outline: none;
 }
 @media (min-width: 1200px) {
   .score__button {

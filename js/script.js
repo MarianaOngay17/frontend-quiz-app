@@ -13,6 +13,7 @@ const esperar = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 document.addEventListener('DOMContentLoaded', async function(){
 
     darkMode();
+    keyMovility();
 
     dataJson = await getData();
 
@@ -28,20 +29,30 @@ document.addEventListener('DOMContentLoaded', async function(){
             showThemeQuiz(this.id)
             showQuestions(this.id);
         });
+
+        option.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault(); 
+                showThemeQuiz(e.target.id)
+                showQuestions(e.target.id);
+            }
+        });
     });
 
     const questionOptions = document.querySelectorAll('.questions__option');
 
-    questionOptions.forEach(option => {
+    questionOptions.forEach((option, index) => {
         option.addEventListener('click', function(){
-            document.querySelector('.questions__option--active')?.classList.remove('questions__option--active');
-            this.classList.add('questions__option--active');
+            selectOption(option)
+        });
 
-            const submitError = document.querySelector('.questions__submit-error');
-            const submit = document.querySelector('.questions__submit');
-            submitError.classList.add('hidden')
-            submit.classList.remove('questions__submit--error')
+        option.addEventListener('keydown',(e) =>{
+            let nextIndex;
 
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                selectOption(option)
+            }
         });
     });
 
@@ -51,13 +62,69 @@ document.addEventListener('DOMContentLoaded', async function(){
         validateAnswer();
     });
 
+    submitQuestion.addEventListener('keydown',(e) =>{
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            validateAnswer();
+        }
+    });
+
     const playAgain = document.querySelector('.score__button');
 
     playAgain.addEventListener('click', function(){
         restartQuiz();
     });
 
+    playAgain.addEventListener('keydown',(e) =>{
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            restartQuiz();
+        }
+    });
+    
 });
+
+function keyMovility(){
+    document.addEventListener('keydown', (e) => {
+        const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+        if (!keys.includes(e.key)) return;
+
+        // elementos que pueden recibir foco
+        const focusableSelector = 'button, [href], input, select, textarea, [tabindex="0"]';
+        const focusables = Array.from(document.querySelectorAll(focusableSelector))
+            .filter(el => !el.disabled && el.offsetParent !== null); 
+
+        const currentIndex = focusables.indexOf(document.activeElement);
+
+        if (currentIndex > -1) {
+            e.preventDefault(); // Evitamos el scroll de la página
+            let nextIndex;
+
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                // Mover hacia adelante (con retorno al inicio)
+                nextIndex = (currentIndex + 1) % focusables.length;
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                // Mover hacia atrás (con retorno al final)
+                nextIndex = (currentIndex - 1 + focusables.length) % focusables.length;
+            }
+
+            // 3. Mover el foco al siguiente elemento
+            focusables[nextIndex].focus();
+        }
+    });
+}
+
+function selectOption(element) {
+
+    document.querySelector('.questions__option--active')?.classList.remove('questions__option--active');
+    
+    element.classList.add('questions__option--active');
+
+    const submitError = document.querySelector('.questions__submit-error');
+    const submit = document.querySelector('.questions__submit');
+    if (submitError) submitError.classList.add('hidden');
+    if (submit) submit.classList.remove('questions__submit--error');
+}
 
 async function validateAnswer(){
     const optionActive = document.querySelector('.questions__option--active .questions__option-text');
@@ -68,6 +135,7 @@ async function validateAnswer(){
         //mostrar mensaje de error
         submitError.classList.remove('hidden')
         submit.classList.add('questions__submit--error');
+        submitError.focus();
         return;
     }
 
@@ -314,7 +382,6 @@ function restartQuiz(){
 
 }
 
-
 async function getData(){
     const response = await fetch('../data/data.json');
 
@@ -331,38 +398,34 @@ function darkMode(){
     const prefiereDarkMode = window.matchMedia('(prefers-color-scheme: dark)');
     const colorSwitch = document.querySelector('#checkbox-theme-switch');
 
-    if(prefiereDarkMode.matches){
-        document.body.classList.add('dark-mode');
-        colorSwitch.checked = true;
-        updateDarkModeImages(true)
-    }else{
-        document.body.classList.remove('dark-mode');
-        colorSwitch.checked = false;
-        updateDarkModeImages(false)
-    }
+    setTheme(prefiereDarkMode.matches);
 
-    prefiereDarkMode.addEventListener('change', function(){
-        if(prefiereDarkMode.matches){
-            document.body.classList.add('dark-mode');
-            colorSwitch.checked = true;
-            updateDarkModeImages(true)
-        }else{
-            document.body.classList.remove('dark-mode');
-            colorSwitch.checked = false;
-            updateDarkModeImages(false)
-        }
-    })
+    prefiereDarkMode.addEventListener('change', (e) => setTheme(e.matches));
 
-    colorSwitch.addEventListener('change', function(e){
-        if (e.target.checked) {
-            document.body.classList.add('dark-mode');
-            updateDarkModeImages(true)
-        } else {
-            document.body.classList.remove('dark-mode');
-            updateDarkModeImages(false)
+    colorSwitch.addEventListener('change', (e) => {
+        setTheme(e.target.checked);
+    });
+
+    colorSwitch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            colorSwitch.checked = !colorSwitch.checked;
+            setTheme(colorSwitch.checked);
         }
     });
 
+}
+
+function setTheme(isDark) {
+    const colorSwitch = document.querySelector('#checkbox-theme-switch');
+    if (isDark) {
+        document.body.classList.add('dark-mode');
+        colorSwitch.checked = true;
+    } else {
+        document.body.classList.remove('dark-mode');
+        colorSwitch.checked = false;
+    }
+    updateDarkModeImages(isDark);
 }
 
 function updateDarkModeImages(darkmode){
